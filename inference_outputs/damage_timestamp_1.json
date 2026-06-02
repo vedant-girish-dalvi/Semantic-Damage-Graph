@@ -1,0 +1,126 @@
+{
+  "Damage_001": {
+    "Metadata": {
+      "DamageType": "Crack",
+      "Damage_ID": "Crack_001",
+      "Image_Filename": "crack_001_img.png",
+      "Storage_Path": "/data/damages/crack_001/",
+      "IFC_Filepath": "/ifc/project1/model.ifc",
+      "IFC_Data": "Wall element structural info...",
+      "IFC_Element": "WallStandardCase",
+      "IFC_GUID": "3fD9Khs8T1$xf3loYzA1Hn"
+    },
+    "Timestamps": [
+      {
+        "Timestamp": "2023-01-26",
+        "crackLength_mm": 1.20,
+        "crackWidth_mm": 0.17,
+        "crackOrientation": {
+          "x": [0.10, 0.12, 0.15],
+          "y": [1.00, 1.02, 1.05],
+          "z": [0.50, 0.50, 0.51]
+        },
+        "Max_Width_3D_Position": { "x": 0.15, "y": 1.05, "z": 0.51 }
+      },
+      {
+        "Timestamp": "2023-04-15",
+        "crackLength_mm": 1.30,
+        "crackWidth_mm": 0.19,
+        "crackOrientation": {
+          "x": [0.10, 0.13, 0.16],
+          "y": [1.00, 1.03, 1.06],
+          "z": [0.50, 0.51, 0.52]
+        },
+        "Max_Width_3D_Position": { "x": 0.16, "y": 1.06, "z": 0.52 }
+      },
+      {
+        "Timestamp": "2023-04-25",
+        "crackLength_mm": 1.45,
+        "crackWidth_mm": 0.20,
+        "crackOrientation": {
+          "x": [0.10, 0.14, 0.18],
+          "y": [1.00, 1.03, 1.08],
+          "z": [0.50, 0.52, 0.53]
+        },
+        "Max_Width_3D_Position": { "x": 0.18, "y": 1.08, "z": 0.53 }
+      },
+      {
+        "Timestamp": "2023-05-23",
+        "crackLength_mm": 1.55,
+        "crackWidth_mm": 0.23,
+        "crackOrientation": {
+          "x": [0.11, 0.15, 0.19],
+          "y": [1.00, 1.04, 1.10],
+          "z": [0.50, 0.52, 0.54]
+        },
+        "Max_Width_3D_Position": { "x": 0.19, "y": 1.10, "z": 0.54 }
+      },
+      {
+        "Timestamp": "2023-08-17",
+        "crackLength_mm": 1.65,
+        "crackWidth_mm": 0.25,
+        "crackOrientation": {
+          "x": [0.12, 0.16, 0.20],
+          "y": [1.00, 1.05, 1.12],
+          "z": [0.50, 0.53, 0.55]
+        },
+        "Max_Width_3D_Position": { "x": 0.20, "y": 1.12, "z": 0.55 }
+      },
+      {
+        "Timestamp": "2023-09-08",
+        "crackLength_mm": 1.78,
+        "crackWidth_mm": 0.28,
+        "crackOrientation": {
+          "x": [0.13, 0.17, 0.21],
+          "y": [1.00, 1.05, 1.14],
+          "z": [0.50, 0.54, 0.56]
+        },
+        "Max_Width_3D_Position": { "x": 0.21, "y": 1.14, "z": 0.56 }
+      },
+      {
+        "Timestamp": "2023-10-09",
+        "crackLength_mm": 1.90,
+        "crackWidth_mm": 0.30,
+        "crackOrientation": {
+          "x": [0.14, 0.18, 0.23],
+          "y": [1.00, 1.06, 1.16],
+          "z": [0.50, 0.55, 0.56]
+        },
+        "Max_Width_3D_Position": { "x": 0.23, "y": 1.16, "z": 0.56 }
+      },
+      {
+        "Timestamp": "2024-07-12",
+        "crackLength_mm": 2.05,
+        "crackWidth_mm": 0.32,
+        "crackOrientation": {
+          "x": [0.15, 0.19, 0.24],
+          "y": [1.00, 1.06, 1.18],
+          "z": [0.50, 0.55, 0.57]
+        },
+        "Max_Width_3D_Position": { "x": 0.24, "y": 1.18, "z": 0.57 }
+      },
+      {
+        "Timestamp": "2024-10-16",
+        "crackLength_mm": 2.18,
+        "crackWidth_mm": 0.35,
+        "crackOrientation": {
+          "x": [0.16, 0.20, 0.26],
+          "y": [1.00, 1.07, 1.20],
+          "z": [0.50, 0.56, 0.58]
+        },
+        "Max_Width_3D_Position": { "x": 0.26, "y": 1.20, "z": 0.58 }
+      },
+      {
+        "Timestamp": "2024-11-23",
+        "crackLength_mm": 2.35,
+        "crackWidth_mm": 0.39,
+        "crackOrientation": {
+          "x": [0.17, 0.22, 0.28],
+          "y": [1.00, 1.08, 1.22],
+          "z": [0.50, 0.57, 0.60]
+        },
+        "Max_Width_3D_Position": { "x": 0.28, "y": 1.22, "z": 0.60 }
+      }
+    ]
+  }
+}
