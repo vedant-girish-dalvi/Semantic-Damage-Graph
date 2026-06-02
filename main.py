@@ -77,22 +77,19 @@ async def upload_damage_json(
 
         for damage_key, damage_obj in data.items():
 
-            if "Metadata" not in damage_obj or "Timestamps" not in damage_obj:
+            if "Metadata" not in damage_obj or "Inspections" not in damage_obj:
                 raise HTTPException(
                     status_code=400,
-                    detail=f"Invalid structure under '{damage_key}'. Required: Metadata + Timestamps."
+                    detail=f"Invalid structure under '{damage_key}'. Required: Metadata + Inspections."
                 )
 
-            metadata   = damage_obj["Metadata"]
-            timestamps = damage_obj["Timestamps"]
+            metadata    = damage_obj["Metadata"]
+            inspections = damage_obj["Inspections"]
 
-            date_labels = generate_ascending_dates(len(timestamps))
+            date_labels = generate_ascending_dates(len(inspections))
 
             # ==========================================================
             # CREATE STRUCTURAL ELEMENT NODE
-            # Extracted from Metadata: IFC_Element, IFC_GUID, IFC_Filepath
-            # MERGE on IFC_GUID so the same physical element is never
-            # duplicated even if multiple damage instances reference it.
             # ==========================================================
             ifc_element  = metadata.get("IFC_Element")
             ifc_guid     = metadata.get("IFC_GUID")
@@ -120,7 +117,6 @@ async def upload_damage_json(
 
             # ==========================================================
             # CREATE DAMAGE NODE
-            # IFC fields removed — they now live on StructuralElement.
             # ==========================================================
             damage_id = metadata.get("Damage_ID", damage_key)
 
@@ -147,8 +143,6 @@ async def upload_damage_json(
 
             # ==========================================================
             # RELATIONSHIP: Damage -[:BELONGS_TO]-> StructuralElement
-            # Connects the crack instance to the physical IFC element
-            # it was detected on.
             # ==========================================================
             belongs_to_query = """
             MATCH (d:Damage            {Damage_ID: $Damage_ID}),
@@ -166,75 +160,75 @@ async def upload_damage_json(
             })
 
             # ==========================================================
-            # CREATE TIMESTAMP NODES
+            # CREATE INSPECTION NODES
             # ==========================================================
-            prev_timestamp_id = None
+            prev_inspection_id = None
 
-            for idx, ts in enumerate(timestamps):
-                timestamp_num  = ts.get("Timestamp")
-                timestamp_date = date_labels[idx]
-                timestamp_id   = f"{damage_id}_timestamp_{timestamp_num}"
+            for idx, inspection in enumerate(inspections):
+                inspection_num  = inspection.get("Inspection")
+                inspection_date = date_labels[idx]
+                inspection_id   = f"{damage_id}_inspection_{inspection_num}"
 
-                timestamp_query = """
-                CREATE (t:Timestamp {
-                    Timestamp_id:           $Timestamp_id,
+                inspection_query = """
+                CREATE (i:Inspection {
+                    Inspection_id:          $Inspection_id,
                     name:                   $name,
-                    Timestamp:              $Timestamp,
+                    Inspection:             $Inspection,
                     crackLength_mm:         $crackLength_mm,
                     crackWidth_mm:          $crackWidth_mm,
                     crackOrientation:       $crackOrientation,
                     Max_Width_3D_Position:  $Max_Width_3D_Position
                 })
-                RETURN t
+                RETURN i
                 """
 
-                timestamp_params = {
-                    "Timestamp_id":          timestamp_id,
-                    "name":                  timestamp_date,
-                    "Timestamp":             timestamp_date,
-                    "crackLength_mm":        ts.get("crackLength_mm"),
-                    "crackWidth_mm":         ts.get("crackWidth_mm"),
-                    "crackOrientation":      json.dumps(ts.get("crackOrientation")),
-                    "Max_Width_3D_Position": json.dumps(ts.get("Max_Width_3D_Position")),
+                inspection_params = {
+                    "Inspection_id":         inspection_id,
+                    "name":                  inspection_date,
+                    "Inspection":            inspection_date,
+                    "crackLength_mm":        inspection.get("crackLength_mm"),
+                    "crackWidth_mm":         inspection.get("crackWidth_mm"),
+                    "crackOrientation":      json.dumps(inspection.get("crackOrientation")),
+                    "Max_Width_3D_Position": json.dumps(inspection.get("Max_Width_3D_Position")),
                 }
 
-                timestamp_result = db.query(timestamp_query, timestamp_params)
-                created_nodes.append(timestamp_result)
+                inspection_result = db.query(inspection_query, inspection_params)
+                created_nodes.append(inspection_result)
 
-                # --- Relationship: Damage -[:HAS_TIMESTAMP]-> Timestamp ---
+                # --- Relationship: Damage -[:HAS_INSPECTION]-> Inspection ---
                 rel_query = """
-                MATCH (d:Damage    {Damage_ID:    $Damage_ID}),
-                      (t:Timestamp {Timestamp_id: $Timestamp_id})
-                MERGE (d)-[:HAS_TIMESTAMP]->(t)
+                MATCH (d:Damage      {Damage_ID:    $Damage_ID}),
+                      (i:Inspection  {Inspection_id: $Inspection_id})
+                MERGE (d)-[:HAS_INSPECTION]->(i)
                 """
                 db.query(rel_query, {
-                    "Damage_ID":    damage_id,
-                    "Timestamp_id": timestamp_id,
+                    "Damage_ID":      damage_id,
+                    "Inspection_id":  inspection_id,
                 })
                 created_relationships.append({
                     "from": damage_id,
-                    "to":   timestamp_id,
-                    "type": "HAS_TIMESTAMP",
+                    "to":   inspection_id,
+                    "type": "HAS_INSPECTION",
                 })
 
-                # --- Relationship: Timestamp -[:NEXT_TIMESTAMP]-> Timestamp ---
-                if prev_timestamp_id:
+                # --- Relationship: Inspection -[:NEXT_INSPECTION]-> Inspection ---
+                if prev_inspection_id:
                     next_rel_query = """
-                    MATCH (t1:Timestamp {Timestamp_id: $t1}),
-                          (t2:Timestamp {Timestamp_id: $t2})
-                    MERGE (t1)-[:NEXT_TIMESTAMP]->(t2)
+                    MATCH (i1:Inspection {Inspection_id: $i1}),
+                          (i2:Inspection {Inspection_id: $i2})
+                    MERGE (i1)-[:NEXT_INSPECTION]->(i2)
                     """
                     db.query(next_rel_query, {
-                        "t1": prev_timestamp_id,
-                        "t2": timestamp_id,
+                        "i1": prev_inspection_id,
+                        "i2": inspection_id,
                     })
                     created_relationships.append({
-                        "from": prev_timestamp_id,
-                        "to":   timestamp_id,
-                        "type": "NEXT_TIMESTAMP",
+                        "from": prev_inspection_id,
+                        "to":   inspection_id,
+                        "type": "NEXT_INSPECTION",
                     })
 
-                prev_timestamp_id = timestamp_id
+                prev_inspection_id = inspection_id
 
         return {
             "status":                "success",

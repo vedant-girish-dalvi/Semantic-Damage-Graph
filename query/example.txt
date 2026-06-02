@@ -1,0 +1,28 @@
+// ─── Filter Parameters ───────────────────────────────────────────────
+WITH 0.25         AS minWidth_mm,
+     1.65         AS minLength_mm,
+     '2023-01-01' AS periodStart,
+     '2024-12-31' AS periodEnd
+// ─────────────────────────────────────────────────────────────────────
+
+MATCH (d:Damage)-[:BELONGS_TO]->(se:StructuralElement)
+MATCH (d)-[:HAS_INSPECTION]->(i:Inspection)
+
+WHERE d.DamageType = 'Crack'
+  AND i.crackWidth_mm  > minWidth_mm
+  AND i.crackLength_mm > minLength_mm
+  AND i.Inspection >= periodStart
+  AND i.Inspection <= periodEnd
+
+RETURN
+    d.Damage_ID                     AS DamageID,
+    d.DamageType                    AS DamageType,
+    se.IFC_Element                  AS IFC_Element,
+    se.IFC_GUID                     AS IFC_GUID,
+    i.Inspection                    AS InspectionDate,
+    i.crackWidth_mm                 AS Width_mm,
+    i.crackLength_mm                AS Length_mm,
+    i.crackOrientation              AS Orientation,
+    i.Max_Width_3D_Position         AS MaxWidthPosition
+
+ORDER BY d.Damage_ID, i.Inspection ASC

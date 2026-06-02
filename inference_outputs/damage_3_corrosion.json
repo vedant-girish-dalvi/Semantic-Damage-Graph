@@ -1,0 +1,137 @@
+{
+  "Damage_003": {
+    "Metadata": {
+      "DamageType": "Corrosion",
+      "Damage_ID": "Corrosion_003",
+      "Image_Filename": "corrosion_003_img.png",
+      "Storage_Path": "/data/damages/corrosion_003/",
+      "IFC_Filepath": "/ifc/project2/model.ifc",
+      "IFC_Data": "Beam element structural info...",
+      "IFC_Element": "BeamStandardCase",
+      "IFC_GUID": "5bR8Stu1Q7$zh6nqDwE4Lp"
+    },
+    "Inspections": [
+      {
+        "Inspection": "2023-01-15",
+        "crackLength_mm": 3.00,
+        "crackWidth_mm": 1.10,
+        "crackOrientation": {
+          "x": [0.05, 0.08, 0.11],
+          "y": [3.00, 3.04, 3.08],
+          "z": [1.00, 1.01, 1.02]
+        },
+        "Max_Width_3D_Position": { "x": 0.11, "y": 3.08, "z": 1.02 }
+      },
+      {
+        "Inspection": "2023-02-28",
+        "crackLength_mm": 3.20,
+        "crackWidth_mm": 1.22,
+        "crackOrientation": {
+          "x": [0.06, 0.09, 0.12],
+          "y": [3.00, 3.05, 3.09],
+          "z": [1.00, 1.02, 1.03]
+        },
+        "Max_Width_3D_Position": { "x": 0.12, "y": 3.09, "z": 1.03 }
+      },
+      {
+        "Inspection": "2023-04-10",
+        "crackLength_mm": 3.45,
+        "crackWidth_mm": 1.35,
+        "crackOrientation": {
+          "x": [0.06, 0.10, 0.13],
+          "y": [3.00, 3.06, 3.10],
+          "z": [1.00, 1.02, 1.03]
+        },
+        "Max_Width_3D_Position": { "x": 0.13, "y": 3.10, "z": 1.03 }
+      },
+      {
+        "Inspection": "2023-05-30",
+        "crackLength_mm": 3.70,
+        "crackWidth_mm": 1.50,
+        "crackOrientation": {
+          "x": [0.07, 0.11, 0.14],
+          "y": [3.00, 3.07, 3.11],
+          "z": [1.00, 1.03, 1.04]
+        },
+        "Max_Width_3D_Position": { "x": 0.14, "y": 3.11, "z": 1.04 }
+      },
+      {
+        "Inspection": "2023-07-18",
+        "crackLength_mm": 3.95,
+        "crackWidth_mm": 1.65,
+        "crackOrientation": {
+          "x": [0.07, 0.12, 0.15],
+          "y": [3.00, 3.08, 3.12],
+          "z": [1.00, 1.03, 1.04]
+        },
+        "Max_Width_3D_Position": { "x": 0.15, "y": 3.12, "z": 1.04 }
+      },
+      {
+        "Inspection": "2023-09-04",
+        "crackLength_mm": 4.20,
+        "crackWidth_mm": 1.82,
+        "crackOrientation": {
+          "x": [0.08, 0.13, 0.17],
+          "y": [3.00, 3.09, 3.14],
+          "z": [1.00, 1.04, 1.05]
+        },
+        "Max_Width_3D_Position": { "x": 0.17, "y": 3.14, "z": 1.05 }
+      },
+      {
+        "Inspection": "2023-10-22",
+        "crackLength_mm": 4.50,
+        "crackWidth_mm": 2.00,
+        "crackOrientation": {
+          "x": [0.08, 0.14, 0.18],
+          "y": [3.00, 3.10, 3.15],
+          "z": [1.00, 1.04, 1.05]
+        },
+        "Max_Width_3D_Position": { "x": 0.18, "y": 3.15, "z": 1.05 }
+      },
+      {
+        "Inspection": "2023-12-09",
+        "crackLength_mm": 4.80,
+        "crackWidth_mm": 2.18,
+        "crackOrientation": {
+          "x": [0.09, 0.15, 0.20],
+          "y": [3.00, 3.11, 3.16],
+          "z": [1.00, 1.05, 1.06]
+        },
+        "Max_Width_3D_Position": { "x": 0.20, "y": 3.16, "z": 1.06 }
+      },
+      {
+        "Inspection": "2024-02-14",
+        "crackLength_mm": 5.10,
+        "crackWidth_mm": 2.38,
+        "crackOrientation": {
+          "x": [0.09, 0.16, 0.21],
+          "y": [3.00, 3.12, 3.18],
+          "z": [1.00, 1.05, 1.06]
+        },
+        "Max_Width_3D_Position": { "x": 0.21, "y": 3.18, "z": 1.06 }
+      },
+      {
+        "Inspection": "2024-06-03",
+        "crackLength_mm": 5.45,
+        "crackWidth_mm": 2.60,
+        "crackOrientation": {
+          "x": [0.10, 0.17, 0.23],
+          "y": [3.00, 3.13, 3.20],
+          "z": [1.00, 1.06, 1.07]
+        },
+        "Max_Width_3D_Position": { "x": 0.23, "y": 3.20, "z": 1.07 }
+      },
+      {
+        "Inspection": "2024-10-28",
+        "crackLength_mm": 5.80,
+        "crackWidth_mm": 2.85,
+        "crackOrientation": {
+          "x": [0.10, 0.18, 0.25],
+          "y": [3.00, 3.14, 3.22],
+          "z": [1.00, 1.06, 1.08]
+        },
+        "Max_Width_3D_Position": { "x": 0.25, "y": 3.22, "z": 1.08 }
+      }
+    ]
+  }
+}
